@@ -1,0 +1,257 @@
+/*
+  ==================================
+  1. CSS Reset & Base Styles
+  ==================================
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colors */
+  --primary-color: #3b82f6; /* Blue-500 */
+  --secondary-color: #10b981; /* Emerald-500 */
+  --background-color: #f3f4f6; /* Gray-100 */
+  --card-background: #ffffff;
+  --text-color: #1f2937; /* Gray-800 */
+  --light-text-color: #6b7280; /* Gray-500 */
+  --border-color: #e5e7eb; /* Gray-200 */
+
+  /* Spacing */
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Typography */
+  --font-body: 'Arial', sans-serif;
+  --font-heading: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: var(--spacing-lg);
+}
+
+/*
+  ==================================
+  2. Layout & Container
+  ==================================
+*/
+.container {
+  width: 100%;
+  max-width: 900px;
+}
+
+/*
+  ==================================
+  3. Profile Card Styles
+  ==================================
+*/
+.profile-card {
+  background-color: var(--card-background);
+  border-radius: var(--spacing-md);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column; /* Stacks sections vertically on smaller screens */
+  gap: var(--spacing-xl);
+  border: 1px solid var(--border-color);
+}
+
+/* Responsive adjustment for larger screens */
+@media (min-width: 768px) {
+  .profile-card {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: var(--spacing-xl) var(--spacing-lg);
+  }
+}
+
+/*
+  ==================================
+  4. Avatar Section
+  ==================================
+*/
+.avatar{
+  flex-shrink: 0; /* Prevents the avatar section from shrinking */
+  display: flex;
+  justify-content: center; /* Center avatar on small screens */
+  padding-bottom: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+}
+
+@media (min-width: 768px) {
+  .avatar-section {
+    width: 200px; /* Fixed width for avatar column */
+    display: block; /* Revert to block on larger screens */
+    padding-right: var(--spacing-lg);
+    border-right: 1px solid var(--border-color);
+    padding-bottom: 0;
+  }
+}
+
+.avatar img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primary-color);
+  transition: transform 0.3s ease-in-out;
+  
+}
+
+.avatar img:hover {
+  transform: scale(1.05);
+  border-color: var(--secondary-color);
+}
+
+/*
+  ==================================
+  5. Info Section
+  ==================================
+*/
+.user-info {
+  flex-grow: 1; /* Allows the info section to take up remaining space */
+}
+
+.user-info h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-sm);
+  
+}
+
+.user-info p {
+  margin-bottom: var(--spacing-md);
+  color: var(--light-text-color);
+}
+
+.user-info p strong {
+  color: var(--text-color);
+}
+
+.current-time {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--secondary-color);
+  margin-bottom: var(--spacing-lg);
+}
+
+/*
+  ==================================
+  6. Social Links
+  ==================================
+*/
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 15rem;
+  /* margin-bottom: 2rem; */
+  /* border-bottom: 1px solid var(--border-color); */
+  padding-bottom: 1rem;
+  text-decoration: none;
+}
+
+.social-links a {
+  color: var(--light-text-color);
+  font-size: 1.5rem;
+  transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+  text-decoration: none;
+  
+}
+
+.social-links a:hover {
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* Specific hover colors for better branding */
+[data-testid="test-user-social-twitter"]:hover {
+  color: #1DA1F2; /* Twitter Blue */
+}
+
+[data-testid="test-user-social-github"]:hover {
+  color: #333; /* GitHub Black */
+}
+
+[data-testid="test-user-social-linkedin"]:hover {
+  color: #0A66C2; /* LinkedIn Blue */
+}
+.social-links a i{
+    margin-right: 0;
+}
+
+/*
+  ==================================
+  7. Lists (Hobbies/Dislikes)
+  ==================================
+*/
+lists-container {
+  display: grid;
+  /* By default, one column on small screens (mobile) */
+  grid-template-columns: 1fr; 
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-md);
+}
+
+/* Media query to switch to two columns on larger screens */
+@media (min-width: 600px) {
+  .lists-container {
+    /* Create two equal-width columns (1fr each) */
+    grid-template-columns: 1fr 1fr; 
+    gap: var(--spacing-xl); 
+  }
+}
+
+
+.list-section {
+  margin-bottom: 0;
+}
+
+.list-section h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--text-color);
+  border-bottom: 2px solid var(--secondary-color);
+  padding-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  display: inline-block;
+}
+
+.list-section ul {
+  list-style: none; /* Remove default bullet points */
+  display: flex;
+  flex-wrap: wrap; /* Allows list items to wrap */
+  gap: var(--spacing-sm);
+}
+
+.list-section li {
+  /* background-color: var(--background-color); */
+  color: var(--text-color);
+  padding:0.3, 0.8;
+ /* border-radius: 9999px; /* Pill shape */
+  font-size: 0.9rem;
+  /* border: 1px solid var(--border-color); */
+  list-style: none;
+}
+.list-section li:hover {
+  background-color: var(--primary-color);
+ color:white;
+}
+.dislike ul{
+    list-style: none;
+}
