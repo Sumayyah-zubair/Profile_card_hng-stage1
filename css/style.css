@@ -255,3 +255,68 @@ lists-container {
 .dislike ul{
     list-style: none;
 }
+header {
+    /* Use a contrasting background color for the header */
+    background-color: var(--card-background-color, #ffffff); 
+    padding: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    /* Ensure header content is centered */
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    display: flex; /* Start with flex for a row layout */
+    justify-content: center; /* Center the links horizontally */
+    gap: 2.5rem; /* Space between links */
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--primary-color, #333);
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    /* Add styling to make links look like buttons/tabs */
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+nav a:hover,
+nav a:focus {
+    background-color: var(--border-color, #f0f0f0);
+    color: var(--secondary-color, #4CAF50);
+    transform: translateY(-1px);
+}
+
+/* --- RESPONSIVENESS: Mobile View (Stacking Nav) --- */
+
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column; /* Stack the links vertically */
+        gap: 0.5rem; /* Reduce space when stacked */
+        align-items: stretch; /* Make links stretch to fit the width */
+        padding: 0 1rem;
+    }
+
+    nav a {
+        display: block; /* Make the entire link area clickable */
+        text-align: center;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border-color, #ddd);
+    }
+}
+
+
+/* ========================================= */
+/* 3. Profile Card Styles (index.html) - Adjustment */
+/* ========================================= */
+
+.profile-card {
+    /* Ensure the card has margin from the top after the navigation */
+    margin-top: 3rem; 
+    /* ... rest of your profile-card styles ... */
+}

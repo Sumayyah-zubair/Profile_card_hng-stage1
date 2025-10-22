@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me</title>
+    <style>/* Style for the container wrapping all page content */
+.page-content {
+    max-width: 800px; /* Limit content width */
+    margin: 3rem auto; /* Center content horizontally, add vertical spacing */
+    padding: 1rem;
+    background-color: green; /* Light gray or off-white background */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Style for all top-level headings on pages */
+.page-content h1 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Style for all section headings */
+.page-content h2, .page-content h3 {
+    color: var(--secondary-color); /* Use your accent color */
+    margin-top: 2rem;
+}
+
+
+/* --- Contact Form Styles --- */
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block; /* Make labels take up full width */
+    margin-bottom: 0.4rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box; /* Include padding in the element's total width/height */
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--secondary-color); /* Highlight on focus */
+    outline: none;
+    box-shadow: 0 0 5px rgba(100, 149, 237, 0.5); /* Soft blue glow */
+}
+
+/* Error Message Styles */
+.error-message {
+    color: #cc0000; /* Red for errors */
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+    min-height: 1.2rem; /* Reserve space so layout doesn't jump */
+}
+
+/* Success Message Styles */
+.success-message {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    background-color: #e6ffe6; /* Light green background */
+    color: #008000; /* Dark green text */
+    border: 1px solid #008000;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Submit Button Styles (Make sure this matches your existing button styles) */
+[data-testid="test-contact-submit"] {
+    background-color: var(--secondary-color); /* Use your accent color */
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+[data-testid="test-contact-submit"]:hover {
+    background-color: #388e3c; /* Slightly darker green on hover */
+}
+</style>
+</head>
+<body>
+   
+   <main data-testid="test-contact-page" class="page-content">
+        <h1>Contact Me</h1>
+        
+        <form data-testid="test-contact-form" id="contactForm">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" data-testid="test-contact-name" required>
+                <div class="error-message" data-testid="test-contact-error-name" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" data-testid="test-contact-email" required>
+                <div class="error-message" data-testid="test-contact-error-email" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" data-testid="test-contact-subject" required>
+                <div class="error-message" data-testid="test-contact-error-subject" aria-live="polite"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" data-testid="test-contact-message" rows="6" required></textarea>
+                <div class="error-message" data-testid="test-contact-error-message" aria-live="polite"></div>
+            </div>
+
+            <div class="success-message" data-testid="test-contact-success" style="display: none;">
+                Thank you! Your message has been sent successfully.
+            </div>
+
+            <button type="submit" data-testid="test-contact-submit">Send Message</button>
+        </form>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+</body>
+</html>
